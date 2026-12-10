@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#14130e">
+  <title>دیبانو | جستجوی هوشمند املاک</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-theme="gold">
+  <button type="button" class="theme-fab" id="themeFab" aria-haspopup="dialog" aria-controls="themeModal" aria-label="انتخاب تم رنگی">
+    <i data-lucide="palette"></i>
+  </button>
+
+  <div class="theme-modal" id="themeModal" hidden>
+    <button type="button" class="theme-modal__backdrop" data-theme-close aria-label="بستن"></button>
+    <div class="theme-modal__panel" role="dialog" aria-modal="true" aria-labelledby="themeModalTitle">
+      <header class="theme-modal__head">
+        <div>
+          <p class="theme-modal__eyebrow">Theme Lab</p>
+          <h2 id="themeModalTitle">انتخاب رنگ</h2>
+        </div>
+        <button type="button" class="theme-modal__close" data-theme-close aria-label="بستن">
+          <i data-lucide="x"></i>
+        </button>
+      </header>
+      <div class="theme-modal__grid" role="listbox" aria-label="رنگ‌ها">
+        <button type="button" class="theme-option is-active" data-theme-set="gold" role="option" aria-selected="true">
+          <span class="theme-option__preview" style="--swatch:#c39041;--swatch-bg:#fef1de;--swatch-ink:#14130e"></span>
+          <span class="theme-option__meta"><strong>Gold</strong><small>پیش‌فرض</small></span>
+        </button>
+        <button type="button" class="theme-option" data-theme-set="emerald" role="option" aria-selected="false">
+          <span class="theme-option__preview" style="--swatch:#2f8f6b;--swatch-bg:#eef8f2;--swatch-ink:#0f1c17"></span>
+          <span class="theme-option__meta"><strong>Emerald</strong><small>سبز لوکس</small></span>
+        </button>
+        <button type="button" class="theme-option" data-theme-set="sapphire" role="option" aria-selected="false">
+          <span class="theme-option__preview" style="--swatch:#3b6fd4;--swatch-bg:#eef3fb;--swatch-ink:#101826"></span>
+          <span class="theme-option__meta"><strong>Sapphire</strong><small>آبی سرد</small></span>
+        </button>
+        <button type="button" class="theme-option" data-theme-set="indigo" role="option" aria-selected="false">
+          <span class="theme-option__preview" style="--swatch:#4b5fd4;--swatch-bg:#f0f2fb;--swatch-ink:#12162a"></span>
+          <span class="theme-option__meta"><strong>Indigo</strong><small>نیلی عمیق</small></span>
+        </button>
+        <button type="button" class="theme-option" data-theme-set="teal" role="option" aria-selected="false">
+          <span class="theme-option__preview" style="--swatch:#1f9a9a;--swatch-bg:#eef8f8;--swatch-ink:#0d1b1b"></span>
+          <span class="theme-option__meta"><strong>Teal</strong><small>فیروزه‌ای</small></span>
+        </button>
+        <button type="button" class="theme-option" data-theme-set="olive" role="option" aria-selected="false">
+          <span class="theme-option__preview" style="--swatch:#7d8b3e;--swatch-bg:#f5f6ea;--swatch-ink:#16180f"></span>
+          <span class="theme-option__meta"><strong>Olive</strong><small>زیتونی</small></span>
+        </button>
+        <button type="button" class="theme-option" data-theme-set="purple" role="option" aria-selected="false">
+          <span class="theme-option__preview" style="--swatch:#7a4fd1;--swatch-bg:#f4f0fb;--swatch-ink:#161022"></span>
+          <span class="theme-option__meta"><strong>Purple</strong><small>بنفش</small></span>
+        </button>
+        <button type="button" class="theme-option" data-theme-set="rose" role="option" aria-selected="false">
+          <span class="theme-option__preview" style="--swatch:#c45d7a;--swatch-bg:#fbf1f4;--swatch-ink:#1a1014"></span>
+          <span class="theme-option__meta"><strong>Rose</strong><small>صورتی ملایم</small></span>
+        </button>
+        <button type="button" class="theme-option" data-theme-set="navy" role="option" aria-selected="false">
+          <span class="theme-option__preview" style="--swatch:#2f4f8f;--swatch-bg:#eef2f8;--swatch-ink:#0e1524"></span>
+          <span class="theme-option__meta"><strong>Navy</strong><small>سرمه‌ای</small></span>
+        </button>
+        <button type="button" class="theme-option" data-theme-set="slate" role="option" aria-selected="false">
+          <span class="theme-option__preview" style="--swatch:#5b6b7c;--swatch-bg:#eef1f4;--swatch-ink:#12161b"></span>
+          <span class="theme-option__meta"><strong>Slate</strong><small>خاکستری مدرن</small></span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="app">
+    <header class="header">
+      <button class="icon-btn menu-btn" type="button" aria-label="منو">
+        <i data-lucide="menu"></i>
+      </button>
+
+      <a class="logo" href="#" aria-label="DIBANO">
+        <span class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none">
+            <defs>
+              <linearGradient id="brandGrad" x1="8" y1="4" x2="56" y2="60" gradientUnits="userSpaceOnUse">
+                <stop class="logo-stop-1" offset="0"/>
+                <stop class="logo-stop-2" offset=".45"/>
+                <stop class="logo-stop-3" offset="1"/>
+              </linearGradient>
+            </defs>
+            <path d="M18 10h18c12.15 0 22 9.85 22 22s-9.85 22-22 22H18V10z" stroke="url(#brandGrad)" stroke-width="5.5" fill="none"/>
+            <path d="M28 22v20M33.5 19v26M39 24v16M44.5 28v10" stroke="url(#brandGrad)" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M33.5 19l3.2-5.5" stroke="url(#brandGrad)" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <strong>DIBANO</strong>
+      </a>
+
+      <div class="header-actions">
+        <a class="login-btn" href="#">
+          <i data-lucide="chevron-right"></i>
+          ورود
+        </a>
+        <a class="avatar" href="#" aria-label="پروفایل">
+          <img src="images/photo-1534528741775-53994a69daeb-w120.jpg" alt="">
+        </a>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="search-section">
+        <div class="search-bar">
+          <label class="search-field">
+            <i data-lucide="search"></i>
+            <input type="search" placeholder="جستجوی ملک، شهر، منطقه..." aria-label="جستجوی ملک">
+          </label>
+          <button class="location-btn" type="button">
+            <i data-lucide="chevron-down"></i>
+            موقعیت
+            <i data-lucide="map-pin"></i>
+          </button>
+        </div>
+      </section>
+
+      <section class="ticker" aria-label="اطلاعیه‌ها">
+        <div class="ticker-item date">
+          <i data-lucide="calendar"></i>
+          <span>۱۴۰۴/۰۹/۰۲</span>
+        </div>
+        <div class="ticker-item news">
+          <i data-lucide="megaphone"></i>
+          <p>افتتاح جدیدترین اکسپلور ویدئویی املاک در دیبانو</p>
+        </div>
+        <div class="ticker-item online">
+          <i data-lucide="user"></i>
+          <span>۳۵ نفر آنلاین</span>
+        </div>
+      </section>
+
+      <section class="stats" aria-label="آمار دیبانو">
+        <article class="stat-card">
+          <i data-lucide="users"></i>
+          <span>تعداد کاربران آنلاین</span>
+          <strong>۲</strong>
+        </article>
+        <article class="stat-card">
+          <i data-lucide="file-text"></i>
+          <span>تعداد فایل‌های ثبت‌شده</span>
+          <strong>۳</strong>
+        </article>
+        <article class="stat-card">
+          <i data-lucide="home"></i>
+          <span>تعداد املاک فعال</span>
+          <strong>۲۶۲</strong>
+        </article>
+      </section>
+
+      <section class="quick-grid" aria-label="دسترسی سریع">
+        <a class="quick-card active" href="#">
+          <i data-lucide="home"></i>
+          <span>نوع کاربری ملک</span>
+        </a>
+        <a class="quick-card" href="#">
+          <i data-lucide="handshake"></i>
+          <span>نوع معامله</span>
+        </a>
+        <a class="quick-card" href="#">
+          <i data-lucide="coins"></i>
+          <span>قیمت و نحوه پرداخت</span>
+        </a>
+        <a class="quick-card" href="#">
+          <i data-lucide="maximize-2"></i>
+          <span>متراژ</span>
+        </a>
+        <a class="quick-card" href="#">
+          <i data-lucide="arrow-left-right"></i>
+          <span>تهاتر و معاوضه</span>
+        </a>
+        <a class="quick-card" href="#">
+          <i data-lucide="sliders-horizontal"></i>
+          <span>فیلتر پیشرفته</span>
+        </a>
+      </section>
+
+      <section class="listings" id="listings" aria-label="آگهی‌ها"></section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="منوی پایین">
+      <a class="nav-item active" href="#">
+        <i data-lucide="home"></i>
+        <span>آگهی‌ها</span>
+      </a>
+      <a class="nav-item" href="#">
+        <i data-lucide="star"></i>
+        <span>نشان‌ها</span>
+      </a>
+      <a class="nav-item explore" href="#">
+        <span class="explore-btn"><i data-lucide="send"></i></span>
+        <span>اکسپلور</span>
+      </a>
+      <a class="nav-item" href="#">
+        <i data-lucide="message-circle"></i>
+        <span>چت</span>
+      </a>
+      <a class="nav-item" href="#">
+        <i data-lucide="user"></i>
+        <span>پنل من</span>
+      </a>
+    </nav>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+  <script>
+    const iconOpts = { attrs: { "stroke-width": 1.75 } };
+
+    function refreshIcons() {
+      lucide.createIcons(iconOpts);
+    }
+
+    function escapeHtml(value) {
+      return String(value)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#39;");
+    }
+
+    function propertyCard(item) {
+      return `
+        <article class="property-card" data-id="${escapeHtml(item.id)}">
+          <div class="property-info">
+            <div class="property-top">
+              <div class="agency">
+                <img src="${escapeHtml(item.agencyAvatar)}" alt="">
+                <span>${escapeHtml(item.agency)}</span>
+              </div>
+              <span class="tag">${escapeHtml(item.tag)}</span>
+            </div>
+            <h2>${escapeHtml(item.title)}</h2>
+            <p class="address">
+              <i data-lucide="map-pin"></i>
+              <span>${escapeHtml(item.address)}</span>
+            </p>
+            <strong class="price">${escapeHtml(item.price)}</strong>
+            <div class="property-foot">
+              <span class="time"><i data-lucide="clock"></i> ${escapeHtml(item.time)}</span>
+              <button class="bookmark" type="button" aria-label="نشان کردن">
+                <i data-lucide="bookmark"></i>
+              </button>
+            </div>
+          </div>
+          <a class="property-media" href="#">
+            <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.imageAlt)}">
+            <span class="image-count"><i data-lucide="image"></i> ${escapeHtml(item.imageCount)}</span>
+          </a>
+        </article>
+      `;
+    }
+
+    async function loadListings() {
+      const listings = document.getElementById("listings");
+      try {
+        const res = await fetch("data/properties.json");
+        if (!res.ok) throw new Error("failed to load properties");
+        const items = await res.json();
+        listings.innerHTML = items.map(propertyCard).join("");
+        refreshIcons();
+      } catch (err) {
+        listings.innerHTML = `<p class="listings-error">خطا در بارگذاری آگهی‌ها</p>`;
+        console.error(err);
+      }
+    }
+
+    refreshIcons();
+    loadListings();
+
+    (function () {
+      const root = document.body;
+      const fab = document.getElementById("themeFab");
+      const modal = document.getElementById("themeModal");
+      const buttons = modal.querySelectorAll("[data-theme-set]");
+      const closers = modal.querySelectorAll("[data-theme-close]");
+      const themes = ["gold", "emerald", "sapphire", "indigo", "teal", "olive", "purple", "rose", "navy", "slate"];
+      const saved = localStorage.getItem("dibano-theme");
+
+      function setTheme(theme) {
+        if (!themes.includes(theme)) theme = "gold";
+        root.setAttribute("data-theme", theme);
+        localStorage.setItem("dibano-theme", theme);
+        buttons.forEach((btn) => {
+          const active = btn.dataset.themeSet === theme;
+          btn.classList.toggle("is-active", active);
+          btn.setAttribute("aria-selected", active ? "true" : "false");
+        });
+      }
+
+      function openModal() {
+        modal.hidden = false;
+        root.classList.add("theme-modal-open");
+        fab.setAttribute("aria-expanded", "true");
+      }
+
+      function closeModal() {
+        modal.hidden = true;
+        root.classList.remove("theme-modal-open");
+        fab.setAttribute("aria-expanded", "false");
+        fab.focus();
+      }
+
+      fab.addEventListener("click", openModal);
+      closers.forEach((el) => el.addEventListener("click", closeModal));
+      buttons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          setTheme(btn.dataset.themeSet);
+          closeModal();
+        });
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && !modal.hidden) closeModal();
+      });
+
+      setTheme(saved || "gold");
+    })();
+  </script>
+</body>
+</html>
