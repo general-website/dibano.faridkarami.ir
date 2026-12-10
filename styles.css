@@ -901,14 +901,18 @@ svg { display: block; }
 .logo-stop-2 { stop-color: var(--logo-2); }
 .logo-stop-3 { stop-color: var(--logo-3); }
 
-/* Theme FAB + modal (in body) */
+/* Theme FAB + modal (in body).
+   The app column is centered and at most --app-width wide, so the button
+   is anchored to that column instead of the viewport edge. */
 .theme-fab {
+  --fab-size: 48px;
+  --fab-inset: max(14px, env(safe-area-inset-right));
   position: fixed;
-  right: max(14px, env(safe-area-inset-right));
+  left: calc(50% + min(var(--app-width) / 2, 50%) - var(--fab-inset) - var(--fab-size));
   bottom: calc(var(--nav-h) + 14px);
   z-index: 9999;
-  width: 48px;
-  height: 48px;
+  width: var(--fab-size);
+  height: var(--fab-size);
   border: 0;
   border-radius: 50%;
   display: grid;
